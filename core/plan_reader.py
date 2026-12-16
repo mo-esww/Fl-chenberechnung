@@ -164,7 +164,7 @@ def _looks_like_room_label(text: str) -> bool:
     return 1 <= len(words) <= 5 and len(letters) <= 45
 
 
-def _associate_room_names(page: Any, page_text: str) -> list[tuple[float, str]]:
+def _associate_room_names(page: Any, page_text: str) -> list[dict[str, Any]]:
     """Return each area with the closest plausible room label by page position."""
     words = page.extract_words(x_tolerance=2, y_tolerance=3, keep_blank_chars=False)
     groups = _text_groups(words)
@@ -218,16 +218,62 @@ def _associate_room_names(page: Any, page_text: str) -> list[tuple[float, str]]:
                 pairs.append((dy + dx * 0.2, area_index, label_index))
 
     assigned_areas: dict[int, int] = {}
+    assigned_scores: dict[int, float] = {}
     assigned_labels: set[int] = set()
-    for _score, area_index, label_index in sorted(pairs):
+    for score, area_index, label_index in sorted(pairs):
         if area_index not in assigned_areas and label_index not in assigned_labels:
             assigned_areas[area_index] = label_index
+            assigned_scores[area_index] = score
             assigned_labels.add(label_index)
 
-    return [
-        (area["area"], labels[assigned_areas[index]]["text"] if index in assigned_areas else "Raum pr\u00fcfen")
-        for index, area in enumerate(areas)
-    ]
+    results: list[dict[str, Any]] = []
+    for index, area in enumerate(areas):
+        label_index = assigned_areas.get(index)
+        label = labels[label_index] if label_index is not None else None
+        results.append(
+            {
+                "area": area["area"],
+                "name": label["text"] if label else "Raum pr\u00fcfen",
+                "area_bbox": (
+                    (area["x0"], area["top"], area["x1"], area["bottom"])
+                    if not area.get("unpositioned")
+                    else None
+                ),
+                "label_bbox": (
+                    (label["x0"], label["top"], label["x1"], label["bottom"])
+                    if label
+                    else None
+                ),
+                "match_score": assigned_scores.get(index),
+            }
+        )
+    return results
+
+
+def render_debug_page(
+    pdf_bytes: bytes,
+    page_number: int,
+    annotations: list[dict[str, Any]],
+    resolution: int = 100,
+) -> Any:
+    """Render an uploaded page with the parser's area/name matches outlined."""
+    with pdfplumber.open(BytesIO(pdf_bytes)) as pdf:
+        if page_number < 1 or page_number > len(pdf.pages):
+            raise ValueError(f"PDF-Seite {page_number} ist nicht vorhanden.")
+        image = pdf.pages[page_number - 1].to_image(resolution=resolution)
+        for annotation in annotations:
+            area_bbox = annotation.get("area_bbox")
+            label_bbox = annotation.get("label_bbox")
+            if area_bbox:
+                image.draw_rect(
+                    area_bbox,
+                    stroke="#25B8C5" if label_bbox else "#E5482D",
+                    fill=None,
+                    stroke_width=2,
+                )
+            if label_bbox:
+                image.draw_rect(label_bbox, stroke="#37A56B", fill=None, stroke_width=2)
+        return image.annotated
 
 
 def read_uploaded_pdf(filename: str, pdf_bytes: bytes) -> dict[str, Any]:
@@ -238,17 +284,20 @@ def read_uploaded_pdf(filename: str, pdf_bytes: bytes) -> dict[str, Any]:
     """
     rows: list[dict[str, Any]] = []
     messages: list[str] = []
+    debug_pages: list[dict[str, Any]] = []
     try:
         with pdfplumber.open(BytesIO(pdf_bytes)) as pdf:
             pages = list(pdf.pages)
             if not pages:
-                return {"rows": [], "messages": [f"{filename}: PDF enth\u00e4lt keine Seiten."], "pages": 0}
+                return {"rows": [], "messages": [f"{filename}: PDF enth\u00e4lt keine Seiten."], "pages": 0, "debug_pages": []}
 
             for page_number, page in enumerate(pages, start=1):
                 text = page.extract_text() or ""
                 floor = detect_floor(filename, text)
                 found_on_page = 0
-                for area, name in _associate_room_names(page, text):
+                page_annotations = _associate_room_names(page, text)
+                for match in page_annotations:
+                    area, name = match["area"], match["name"]
                     rows.append(
                         {
                             "Geschoss": floor,
@@ -267,13 +316,21 @@ def read_uploaded_pdf(filename: str, pdf_bytes: bytes) -> dict[str, Any]:
                         }
                     )
                     found_on_page += 1
+                debug_pages.append(
+                    {
+                        "Datei": Path(filename).name,
+                        "PDF-Seite": page_number,
+                        "Geschoss": floor,
+                        "annotations": page_annotations,
+                    }
+                )
                 if not text.strip():
                     messages.append(f"{filename}, Seite {page_number}: kein durchsuchbarer Text; vermutlich Scan/OCR erforderlich.")
                 elif found_on_page == 0:
                     messages.append(f"{filename}, Seite {page_number}: keine Raumfl\u00e4che mit Einheit m\u00b2 erkannt.")
     except Exception as exc:  # noqa: BLE001 - surfaced as a user-facing import issue
-        return {"rows": [], "messages": [f"{filename}: PDF konnte nicht gelesen werden ({exc})."], "pages": 0}
+        return {"rows": [], "messages": [f"{filename}: PDF konnte nicht gelesen werden ({exc})."], "pages": 0, "debug_pages": []}
 
     if not rows and not messages:
         messages.append(f"{filename}: keine Raum-/Fl\u00e4chenkandidaten gefunden.")
-    return {"rows": rows, "messages": messages, "pages": len(pages)}
+    return {"rows": rows, "messages": messages, "pages": len(pages), "debug_pages": debug_pages}

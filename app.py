@@ -12,11 +12,11 @@ import streamlit as st
 from core.calculator import calculate
 from core.catalog import calculate_materials, load_catalog
 from core.exporter import build_workbook
-from core.plan_reader import read_uploaded_pdf
+from core.plan_reader import read_uploaded_pdf, render_debug_page
 
 
 APP_DIR = Path(__file__).parent
-PARSER_VERSION = "position-v15-floor-file-priority"
+PARSER_VERSION = "position-v16-match-overlay"
 DATA_DIR = APP_DIR / "data"
 LOGO_PATH = APP_DIR / "assets" / "logo_esw.png"
 ROOM_COLUMNS = ["Geschoss", "Raum-ID", "Raumbezeichnung", "Raumnummer", "Fläche (m²)", "Heizstatus", "Datei", "PDF-Seite", "Prüfhinweis"]
@@ -68,10 +68,12 @@ signature = signature_hash.hexdigest()[:16]
 if st.session_state.get("upload_signature") != signature:
     parsed_rows: list[dict] = []
     parse_messages: list[str] = []
+    debug_pages: list[dict] = []
     for filename, payload in upload_payloads:
         result = read_uploaded_pdf(filename, payload)
         parsed_rows.extend(result["rows"])
         parse_messages.extend(result["messages"])
+        debug_pages.extend(result.get("debug_pages", []))
     floor_room_numbers: Counter[str] = Counter()
     for row in parsed_rows:
         if not row.get("Raum-ID"):
@@ -81,6 +83,7 @@ if st.session_state.get("upload_signature") != signature:
     st.session_state["upload_signature"] = signature
     st.session_state["parsed_rows"] = parsed_rows
     st.session_state["parse_messages"] = parse_messages
+    st.session_state["debug_pages"] = debug_pages
 
 for message in st.session_state.get("parse_messages", []):
     st.warning(message)
@@ -95,6 +98,54 @@ if unassigned_names:
         f"{unassigned_names} von {len(initial_rooms)} erkannten Raumflächen haben keinen sicheren Raumnamen. "
         "Diese Zeilen sind als ‚Raum prüfen‘ markiert und sollten am Plan abgeglichen werden."
     )
+
+debug_pages = st.session_state.get("debug_pages", [])
+if debug_pages:
+    with st.expander("Erkennung direkt am Plan prüfen"):
+        st.caption("Türkis markiert eine gefundene Fläche, Grün den zugeordneten Namen und Rot eine Fläche ohne Namen.")
+        page_index = st.selectbox(
+            "PDF-Seite",
+            options=list(range(len(debug_pages))),
+            format_func=lambda index: (
+                f"{debug_pages[index]['Datei']} · Seite {debug_pages[index]['PDF-Seite']} · "
+                f"{len(debug_pages[index]['annotations'])} Flächen"
+            ),
+            key=f"debug_page_{signature}",
+        )
+        show_overlay = st.checkbox("Markierungen einblenden", key=f"debug_overlay_{signature}")
+        selected_debug_page = debug_pages[page_index]
+        if show_overlay:
+            source_pdf = next(
+                (
+                    payload
+                    for filename, payload in upload_payloads
+                    if Path(filename).name == selected_debug_page["Datei"]
+                ),
+                None,
+            )
+            if source_pdf is None:
+                st.error("Die hochgeladene PDF-Seite ist in dieser Sitzung nicht mehr verfügbar.")
+            else:
+                try:
+                    preview = render_debug_page(
+                        source_pdf,
+                        int(selected_debug_page["PDF-Seite"]),
+                        selected_debug_page["annotations"],
+                    )
+                    st.image(preview, width="stretch")
+                    page_pairs = [
+                        {
+                            "Raumvorschlag": annotation["name"],
+                            "Fläche (m²)": annotation["area"],
+                            "Zuordnung": "Name zugeordnet" if annotation["label_bbox"] else "Name prüfen",
+                        }
+                        for annotation in selected_debug_page["annotations"]
+                    ]
+                    if page_pairs:
+                        st.dataframe(pd.DataFrame(page_pairs), width="stretch", hide_index=True)
+                except Exception as exc:  # noqa: BLE001 - surfaced as a user-facing preview issue
+                    st.error(f"PDF-Vorschau konnte nicht gerendert werden ({exc}).")
+
 edited_rooms = st.data_editor(
     initial_rooms,
     key=f"room_editor_{signature}",
