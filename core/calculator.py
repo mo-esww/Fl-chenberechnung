@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import re
 from typing import Any
 
 import pandas as pd
@@ -14,6 +15,13 @@ def _is_heated(value: Any) -> bool:
 def _is_bath(name: Any) -> bool:
     text = str(name or "").casefold()
     return any(token in text for token in ("bad", "dusche", "dusch", "wellness"))
+
+
+def _floor_code(floor: str) -> str:
+    numbered_upper_floor = re.match(r"(\d+)\.\s*Obergeschoss", floor, re.I)
+    if numbered_upper_floor:
+        return f"OG{numbered_upper_floor.group(1)}"
+    return {"Erdgeschoss": "EG", "Obergeschoss": "OG", "Dachgeschoss": "DG", "Untergeschoss": "UG"}.get(floor, "XX")
 
 
 def calculate(rooms: pd.DataFrame, parameters: dict[str, Any]) -> dict[str, Any]:
@@ -41,13 +49,14 @@ def calculate(rooms: pd.DataFrame, parameters: dict[str, Any]) -> dict[str, Any]
 
     for floor, floor_rooms in cleaned.groupby("Geschoss", sort=False, dropna=False):
         floor_label = str(floor) if pd.notna(floor) else "Geschoss unklar"
+        floor_code = _floor_code(floor_label)
         manifold_number = 1
         manifold_count = 0
         floor_circuit_number = 0
 
         for index, row in floor_rooms.iterrows():
             name = str(row.get("Raumbezeichnung", "Raum prüfen") or "Raum prüfen")
-            room_id = str(row.get("Raum-ID", "") or f"{floor_label[:2].upper()}-R{len(room_results) + 1:02d}")
+            room_id = str(row.get("Raum-ID", "") or f"{floor_code}-R{len(room_results) + 1:02d}")
             status = str(row.get("Heizstatus", "Prüfen") or "Prüfen")
             area = row.get("Fläche (m²)")
             spacing = spacing_bath if _is_bath(name) else spacing_other
@@ -90,7 +99,7 @@ def calculate(rooms: pd.DataFrame, parameters: dict[str, Any]) -> dict[str, Any]
                 circuit_pipe = circuit_area * 1000 / spacing
                 circuit_rows.append(
                     {
-                        "Heizkreis-ID": f"{floor_label[:2].upper()}-HK{floor_circuit_number:02d}",
+                        "Heizkreis-ID": f"{floor_code}-HK{floor_circuit_number:02d}",
                         "Geschoss": floor_label,
                         "HKV-Vorschlag": hkv,
                         "Raum-ID": room_id,
