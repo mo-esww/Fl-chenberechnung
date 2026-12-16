@@ -16,7 +16,7 @@ from core.plan_reader import read_uploaded_pdf
 
 
 APP_DIR = Path(__file__).parent
-PARSER_VERSION = "position-v14"
+PARSER_VERSION = "position-v15-floor-file-priority"
 DATA_DIR = APP_DIR / "data"
 LOGO_PATH = APP_DIR / "assets" / "logo_esw.png"
 ROOM_COLUMNS = ["Geschoss", "Raum-ID", "Raumbezeichnung", "Raumnummer", "Fläche (m²)", "Heizstatus", "Datei", "PDF-Seite", "Prüfhinweis"]

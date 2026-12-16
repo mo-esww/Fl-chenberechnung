@@ -34,16 +34,31 @@ ROOM_NOTE_RE = re.compile(
 
 
 def detect_floor(*texts: str) -> str:
-    searchable = " ".join(texts).replace("_", " ").replace("-", " ").lower()
-    numbered_upper_floor = re.search(r"\b([1-9])\s*\.?\s*(?:og|obergeschoss)\b", searchable)
-    if numbered_upper_floor:
-        return f"{numbered_upper_floor.group(1)}. Obergeschoss"
-    matches = []
-    for label, pattern in FLOOR_PATTERNS:
-        match = re.search(pattern, searchable)
-        if match:
-            matches.append((match.start(), label))
-    return min(matches)[1] if matches else "Geschoss unklar"
+    sources = [str(text).replace("_", " ").replace("-", " ").lower() for text in texts]
+
+    # Plan names often encode numbered floors as OG1/OG2/OG3, while title blocks
+    # may use either "1. Obergeschoss" or "Obergeschoss 1". Check each source
+    # for these more specific labels before falling back to an unnumbered floor.
+    for searchable in sources:
+        numbered_upper_floor = re.search(
+            r"\b([1-9])\s*\.?\s*(?:og|obergeschoss)\b|\b(?:og|obergeschoss)\s*([1-9])\b",
+            searchable,
+        )
+        if numbered_upper_floor:
+            number = numbered_upper_floor.group(1) or numbered_upper_floor.group(2)
+            return f"{number}. Obergeschoss"
+
+    # Sources are supplied with the filename first, so an explicit floor in
+    # the filename wins over generic references elsewhere in the drawing.
+    for searchable in sources:
+        matches = []
+        for label, pattern in FLOOR_PATTERNS:
+            match = re.search(pattern, searchable)
+            if match:
+                matches.append((match.start(), label))
+        if matches:
+            return min(matches)[1]
+    return "Geschoss unklar"
 
 
 def _number(value: str) -> float | None:
@@ -231,9 +246,7 @@ def read_uploaded_pdf(filename: str, pdf_bytes: bytes) -> dict[str, Any]:
 
             for page_number, page in enumerate(pages, start=1):
                 text = page.extract_text() or ""
-                floor = detect_floor(text)
-                if floor == "Geschoss unklar":
-                    floor = detect_floor(filename)
+                floor = detect_floor(filename, text)
                 found_on_page = 0
                 for area, name in _associate_room_names(page, text):
                     rows.append(
