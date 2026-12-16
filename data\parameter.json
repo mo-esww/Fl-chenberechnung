@@ -1,0 +1,8 @@
+{
+  "pipe_size": "16 x 2 mm",
+  "spacing_bath_mm": 100,
+  "spacing_other_mm": 150,
+  "max_circuit_m": 125,
+  "max_circuits_per_manifold": 15,
+  "tackernadeln_pro_rohrmeter": 4
+}

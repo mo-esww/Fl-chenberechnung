@@ -1,0 +1,109 @@
+﻿artikelnummer;bezeichnung;warengruppe;komponente;einheit;artikeltext;mengenbasis;faktor;aktiv
+EPS10035100;EPS Zusatzdämmung DEO 10 mm dm WLS 035 100 kPa R = 0,285 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 24 m²);bodenflaeche_m2;1;ja
+EPS10035150;EPS Zusatzdämmung DEO 10 mm dh WLS 035 150 kPa R = 0,285 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 24 m²);bodenflaeche_m2;1;ja
+EPS152045;EPS Zusatzdämmung DES 15-2 mm sm WLS 045 4 kPa 26 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 15 m², R = 0,333 m² K/W;bodenflaeche_m2;1;ja
+EPS20032100;EPS Zusatzdämmung DEO 20 mm dm WLS 032 100 kPa R = 0,625 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 12 m²);bodenflaeche_m2;1;ja
+EPS20035100;EPS Zusatzdämmung DEO 20 mm dm WLS 035 100 kPa R = 0,571 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 12 m²);bodenflaeche_m2;1;ja
+EPS20035150;EPS Zusatzdämmung DEO 20 mm dh WLS 035 150 kPa R = 0,571 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 12 m²);bodenflaeche_m2;1;ja
+EPS20035200;EPS Zusatzdämmung DEO 20 mm dm WLS 035 200 kPa R = 0,571 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 12 m²);bodenflaeche_m2;1;ja
+EPS202035;EPS Zusatzdämmung DES 20-2 mm sg WLS 035 10 kPa 22 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 12 m², R = 0,571 m² K/W;bodenflaeche_m2;1;ja
+EPS202040;EPS Zusatzdämmung DES 20-2 mm sg WLS 040 5 kPa 26 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 12 m², R = 0,500 m² K/W;bodenflaeche_m2;1;ja
+EPS202045;EPS Zusatzdämmung DES 20-2 mm sg WLS 045 4 kPa 28 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 11 m², R = 0,444 m² K/W;bodenflaeche_m2;1;ja
+EPS25035100;EPS Zusatzdämmung DEO 25 mm dm WLS 035 100 kPa R = 0,714 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 9,5 m²);bodenflaeche_m2;1;ja
+EPS30032100;EPS Zusatzdämmung DEO 30 mm dm WLS 032 100 kPa R = 0,937 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 8 m²);bodenflaeche_m2;1;ja
+EPS30035100;EPS Zusatzdämmung DEO 30 mm dm WLS 035 100 kPa R = 0,857 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 8 m²);bodenflaeche_m2;1;ja
+EPS30035150;EPS Zusatzdämmung DEO 30 mm dh WLS 035 150 kPa R = 0,857 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 8 m²);bodenflaeche_m2;1;ja
+EPS30035200;EPS Zusatzdämmung DEO 30 mm ds WLS 035 200 kPa R = 0,857 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 8 m²);bodenflaeche_m2;1;ja
+EPS302035;EPS Zusatzdämmung DES 30-2 mm sg WLS 035 10 kPa 26 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 7,5 m², R = 0,857 m² K/W;bodenflaeche_m2;1;ja
+EPS303045;EPS Zusatzdämmung DES 30-3 mm sm WLS 045 4 kPa 29 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 7,5 m², R = 0,667 m² K/W;bodenflaeche_m2;1;ja
+EPS40032100;EPS Zusatzdämmung DEO 40 mm dm WLS 032 100 kPa R = 1,25 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 6 m²);bodenflaeche_m2;1;ja
+EPS40035100;EPS Zusatzdämmung DEO 40 mm dm WLS 035 100 kPa R = 1,143 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 6 m²);bodenflaeche_m2;1;ja
+EPS40035150;EPS Zusatzdämmung DEO 40 mm dh WLS 035 150 kPa R = 1,142 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 6 m²);bodenflaeche_m2;1;ja
+EPS40035200;EPS Zusatzdämmung DEO 40 mm ds WLS 035 200 kPa R = 1,142 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 6 m²);bodenflaeche_m2;1;ja
+EPS402035;EPS Zusatzdämmung DES 40-2 mm sg WLS 035 10 kPa 26 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 5,5 m², R = 1,142 m² K/W;bodenflaeche_m2;1;ja
+EPS402040;EPS Zusatzdämmung DES 40-2 mm sg WLS 040 5 kPa 28 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 5,5 m², R = 1,00 m² K/W;bodenflaeche_m2;1;ja
+EPS403045;EPS Zusatzdämmung DES 40-3 mm sm WLS 045 4 kPa 30 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 5,5  m², R = 0,889 m² K/W;bodenflaeche_m2;1;ja
+EPS50032100;EPS Zusatzdämmung DEO 50 mm dm WLS 032 100 kPa R = 1,5625 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4,5 m²);bodenflaeche_m2;1;ja
+EPS50032150;EPS Zusatzdämmung DEO 50 mm dh WLS 032 150 kPa R = 1,5625 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4,5 m²);bodenflaeche_m2;1;ja
+EPS50035100;EPS Zusatzdämmung DEO 50 mm dm WLS 035 100 kPa R = 1,429 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4,5 m²);bodenflaeche_m2;1;ja
+EPS50035150;EPS Zusatzdämmung DEO 50 mm dh WLS 035 150 kPa R = 1,429 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4,5 m²);bodenflaeche_m2;1;ja
+EPS50035200;EPS Zusatzdämmung DEO 50 mm ds WLS 035 200 kPa R = 1,428 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4,5 m²);bodenflaeche_m2;1;ja
+EPS502040;EPS Zusatzdämmung DES 50-2 mm sg WLS 040 5 kPa 29 dB;EPS;Unterdämmung;qm;1000 x 500 mm, VPE 4,5 m², R = 1,25 m² K/W;bodenflaeche_m2;1;ja
+EPS60032100;EPS Zusatzdämmung DEO 60 mm dm WLS 032 100 kPa R = 1,875 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4 m²);bodenflaeche_m2;1;ja
+EPS60035100;EPS Zusatzdämmung DEO 60 mm dm WLS 035 100 kPa R = 1,714 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4 m²);bodenflaeche_m2;1;ja
+EPS60035150;EPS Zusatzdämmung DEO 60 mm dh WLS 035 150 kPa R = 1,714 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4 m²);bodenflaeche_m2;1;ja
+EPS60035200;EPS Zusatzdämmung DEO 60 mm ds WLS 035 200 kPa R = 1,714 m²;EPS;Unterdämmung;qm;Abmessung: 1000 x 500 mm (VE 4 m²);bodenflaeche_m2;1;ja
+EPS70035100;EPS Zusatzdämmung DEO 70 mm dm WLS 035 100 kPa R = 2,000 m²;EPS;Unterdämmung;qm;"Abmessung: 1000 x 500 mm (VE 3 m²)
+
+keine Lagerware";bodenflaeche_m2;1;ja
+FP152035;Faltplatte 15-2 DES sg WLS 035 10 kPa 16 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,429 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP152045;Faltplatte 15-2 DES sm WLS 045 4 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,333 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP202032;Faltplatte 20-2 DES sg WLS 032 5 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,625 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP202035;Faltplatte 20-2 DES sg WLS 035 10 kPa 22 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,571 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP202040;Faltplatte 20-2 DES sg WLS 040 5 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,500 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP202045;Faltplatte 20-2 DES sm WLS 045 4 kPa 28 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,444 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP252035;Faltplatte 25-2 DES sg WLS 035 10 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,714 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP252040;Faltplatte 25-2 DES sg WLS 040 5 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,625 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP252045;Faltplatte 25-2 DES sm WLS 045 4 kPa 28 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,556 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP3;Faltplatte Hohlkammerplatte 3 mm aus PP;TP;Systemplatte;qm;2000 x 1000 mm, VPE 2 m²;bodenflaeche_m2;1;ja
+FP30032100;Faltplatte 30 mm NEO dm WLS 032 100 kPa;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,9375 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP302032;Faltplatte 30-2 DES sg WLS 032 5 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,937 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP302035;Faltplatte 30-2 DES sg WLS 035 10 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,857 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP302040;Faltplatte 30-2 DES sg WLS 040 5 kPa 28 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,750 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP303045;Faltplatte 30-3 DES sm WLS 045 4 kPa 29 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,667 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP352035;Faltplatte 35-2 DES sg WLS 035 10 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 1,000 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP352040;Faltplatte 35-2 DES sg WLS 040 5 kPa 28 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,875 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP353045;Faltplatte 35-3 DES sm WLS 045 4 kPa 29 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,778 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP402035;Faltplatte 40-2 DES sg WLS 035 10 kPa 26 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 1,143 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP402040;Faltplatte 40-2 DES sg WLS 040 5 kPa 28 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 1,000 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FP403045;Faltplatte 40-3 DES sm WLS 045 4 kPa 30 dB;TP;Systemplatte;qm;"2000 x 1000 mm, VPE 10 m², R = 0,889 m² K/W
+mit Selbstklebestreifen";bodenflaeche_m2;1;ja
+FPK152045;Faltplatte Klett 15-2 DES sm WLS 045 4 kPa 26 dB;TPK;Systemplatte;qm;2000 x 1000 mm, VPE 10 m², R = 0,333 m² K/W;bodenflaeche_m2;1;ja
+FPK3;Faltplatte Klett-Panel 3 mm aus PP;TPK;Systemplatte;qm;2000 x 1000 mm, VPE 2 m²;bodenflaeche_m2;1;ja
+FPK302040;Faltplatte Klett 30-2 DES sg WLS 040 5 kPa 28 dB;TPK;Systemplatte;qm;2000 x 1000 mm, VPE 10 m², R = 0,750 m² K/W;bodenflaeche_m2;1;ja
+PUR20;PUR/PIR Zusatzdämmung 20 mm WLS 023 R = 0,869 m² K/W;PUR;Unterdämmung;qm;"Druckspannung bei 10% Stauchung: >120 kPa
+Abmessung: 1200 x 600 mm (VE 18 m²)";bodenflaeche_m2;1;ja
+PUR30;PUR/PIR Zusatzdämmung 30 mm WLS 023 R = 1,304 m² K/W;PUR;Unterdämmung;qm;"Druckspannung bei 10% Stauchung: >120 kPa
+Abmessung: 1200 x 600 mm (VE 11,52 m²)";bodenflaeche_m2;1;ja
+PUR40;PUR/PIR Zusatzdämmung 40 mm WLS 023 R = 1,739 m² K/W;PUR;Unterdämmung;qm;"Druckspannung bei 10% Stauchung: >120 kPa
+Abmessung: 1200 x 600 mm (VE 8,64 m²)";bodenflaeche_m2;1;ja
+PUR50;PUR/PIR Zusatzdämmung 50 mm WLS 023 R = 2,174 m² K/W;PUR;Unterdämmung;qm;"Druckspannung bei 10% Stauchung: >120 kPa
+Abmessung: 1200 x 600 mm (VE 7,2 m²)";bodenflaeche_m2;1;ja
+PUR60;PUR/PIR Zusatzdämmung 60 mm WLS 023 R = 2,609 m² K/W;PUR;Unterdämmung;qm;"Druckspannung bei 10% Stauchung: >120 kPa
+Abmessung: 1200 x 600 mm (VE 5,76 m²)";bodenflaeche_m2;1;ja
+PUR70;PUR/PIR Zusatzdämmung 70 mm WLS 023 R = 3,043 m² K/W;PUR;Unterdämmung;qm;"Druckspannung bei 10% Stauchung: >120 kPa
+Abmessung: 1200 x 600 mm (VE 4,32 m²)";bodenflaeche_m2;1;ja
+PUR80;PUR/PIR Zusatzdämmung 80 mm WLS 023 R = 3,478 m² K/W;PUR;Unterdämmung;qm;"Druckspannung bei 10% Stauchung: >120 kPa
+Abmessung: 1200 x 600 mm (VE 4,32 m²)";bodenflaeche_m2;1;ja
+RASTERFOLIE-K;Rasterfolie Klett neutral selbstklebend Rolle á 21 m²;TPK;Systemplatte;qm;"Rolle: 20 x 1,05 m, Nutzmaß: 20 x 1 m (20 m²),
+Verlegerart: mit 50 mm Überlappung (VE: 21 m²)";bodenflaeche_m2;1;ja
+RASTERFOLIE-K-DB;Rasterfolie Klett dB neutral Rolle á 10 m²;TPK;Systemplatte;qm;Trittschallverbesserungsmaß: bis zu 28 dB nach DIN 4109-34, Verkehrslast: 4 kN/m², Zusammendrückbarkeit: < 3 mm, mit selbstklebender Überlappung;bodenflaeche_m2;1;ja
+RASTERFOLIE-K-MINI;Klett Mini Platte neutral selbstklebend gelocht;TPK;Systemplatte;qm;"Platte: 1000 x 500 mm, VE: 20 m², Stärke: 2 mm, 
+Verlegeart: Stoß an Stoß
+Achtung: Untergrundvorbehandlung (Grundierung) bauseits";bodenflaeche_m2;1;ja
+XPS100035300;XPS Zusatzdämmung KF 100 mm WLS 036 300 kPa R = 2,777 m²;EPS;Unterdämmung;qm;Abmessung: 1250 x 600 mm (VE 3 m²);bodenflaeche_m2;1;ja
+XPS20035300;XPS Zusatzdämmung KF 20 mm WLS 035 300 kPa R = 0,571 m²;EPS;Unterdämmung;qm;Abmessung: 1250 x 600 mm (VE 15 m²);bodenflaeche_m2;1;ja
+XPS30035300;XPS Zusatzdämmung KF 30 mm WLS 035 300 kPa R = 0,857 m²;EPS;Unterdämmung;qm;Abmessung: 1250 x 600 mm (VE 10,5 m²);bodenflaeche_m2;1;ja
+XPS40035300;XPS Zusatzdämmung KF 40 mm WLS 035 300 kPa R = 1,143 m²;EPS;Unterdämmung;qm;Abmessung: 1250 x 600 mm (VE 7,5 m²);bodenflaeche_m2;1;ja
+XPS50035300;XPS Zusatzdämmung KF 50 mm WLS 035 300 kPa R = 1,429 m²;EPS;Unterdämmung;qm;Abmessung: 1250 x 600 mm (VE 6 m²);bodenflaeche_m2;1;ja
+XPS60035300;XPS Zusatzdämmung KF 60 mm WLS 035 300 kPa R = 1,714 m²;EPS;Unterdämmung;qm;Abmessung: 1250 x 600 mm (VE 5,25 m²);bodenflaeche_m2;1;ja
+XPS80035300;XPS Zusatzdämmung KF 80 mm WLS 036 300 kPa R = 2,222 m²;EPS;Unterdämmung;qm;Abmessung: 1250 x 600 mm (VE 3,75 m²);bodenflaeche_m2;1;ja
